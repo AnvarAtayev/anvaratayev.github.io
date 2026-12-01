@@ -44,6 +44,12 @@
         {{ template "toc" . }} <!-- Table of Contents -->
       </div>
     </aside>
+    {{ else if eq .Params.bookAside "map" }}
+    <aside class="book-toc book-toc-map">
+      <div class="book-toc-content">
+        {{ partial "docs/visited-map.html" . }}
+      </div>
+    </aside>
     {{ end }}
   </main>
 

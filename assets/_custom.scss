@@ -935,16 +935,22 @@ a.activity-cell {
   }
 }
 
-// Photos page. A faint block world, then a quiet grid of pictures.
+// Photos page. The faint block world sits in the right-hand panel.
 .visited-map {
   display: block;
-  width: 20rem;
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  margin: 0.2rem 0 1.8rem;
 
   .cell { fill: #e4ded7; }
   .on { fill: #a99d91; }
+}
+
+.book-toc-map .book-toc-content {
+  padding-top: $padding-16 * 2;
+}
+
+.visited-map-narrow {
+  display: none;
 }
 
 :root[data-theme="dark"] .visited-map {
@@ -981,11 +987,19 @@ a.activity-cell {
   margin-top: .35rem;
 }
 
-@media screen and (max-width: 35em) {
-  .visited-map {
-    width: 16rem;
+@media screen and (max-width: $mobile-breakpoint) {
+  .visited-map-narrow {
+    display: block;
+    margin: 0.2rem 0 1.6rem;
   }
 
+  .visited-map-narrow .visited-map {
+    width: 16rem;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 35em) {
   .photo-grid {
     grid-template-columns: 1fr;
   }

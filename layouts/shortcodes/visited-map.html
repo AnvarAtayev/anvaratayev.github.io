@@ -1,14 +1,1 @@
-{{- $m := hugo.Data.worldpixels -}}
-{{- $visited := hugo.Data.visited -}}
-{{- $step := add $m.cell $m.gap -}}
-{{- $vbw := sub (mul $m.cols $step) $m.gap -}}
-{{- $vbh := sub (mul $m.rows $step) $m.gap -}}
-<svg class="visited-map" viewBox="0 0 {{ $vbw }} {{ $vbh }}" aria-hidden="true" shape-rendering="crispEdges">
-{{- range $m.cells -}}
-{{- $code := "" -}}
-{{- if gt (len .) 2 }}{{ $code = index . 2 }}{{ end -}}
-{{- $cls := "cell" -}}
-{{- if and $code (in $visited $code) }}{{ $cls = "on" }}{{ end -}}
-<rect class="{{ $cls }}" x="{{ mul (index . 0) $step }}" y="{{ mul (index . 1) $step }}" width="{{ $m.cell }}" height="{{ $m.cell }}"/>
-{{- end -}}
-</svg>
+{{ partial "docs/visited-map.html" . }}
