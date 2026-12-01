@@ -934,3 +934,59 @@ a.activity-cell {
     bottom: 0.65rem;
   }
 }
+
+// Photos page. A faint block world, then a quiet grid of pictures.
+.visited-map {
+  display: block;
+  width: 20rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0.2rem 0 1.8rem;
+
+  .cell { fill: #e4ded7; }
+  .on { fill: #a99d91; }
+}
+
+:root[data-theme="dark"] .visited-map {
+  .cell { fill: rgba(210, 220, 230, 0.18); }
+  .on { fill: rgba(210, 220, 230, 0.55); }
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem 1rem;
+  margin-top: 0.4rem;
+}
+
+.photo-grid .photo {
+  margin: 0;
+}
+
+.photo-grid .photo-wide {
+  grid-column: 1 / -1;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.photo-grid figcaption {
+  font-size: .75em;
+  font-style: italic;
+  opacity: .5;
+  margin-top: .35rem;
+}
+
+@media screen and (max-width: 35em) {
+  .visited-map {
+    width: 16rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}

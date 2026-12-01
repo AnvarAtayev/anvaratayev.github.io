@@ -1,0 +1,19 @@
+# Countries drawn a step darker on the photos page.
+# ISO 3166-1 alpha-2. Add or remove a code; the squares live in worldpixels.json.
+- AU
+- SG
+- ID
+- TM
+- QA
+- PT
+- ES
+- IT
+- CH
+- SE
+- NO
+- FR
+- DE
+- CZ
+- AT
+- BE
+- NL
