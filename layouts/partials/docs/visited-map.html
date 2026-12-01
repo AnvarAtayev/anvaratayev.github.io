@@ -1,0 +1,9 @@
+{{- $m := hugo.Data.worldpixels -}}
+{{- $visited := hugo.Data.visited -}}
+<div class="visited-map" style="--cols: {{ $m.cols }}; --rows: {{ $m.rows }}" aria-hidden="true">
+{{- range $m.cells -}}
+{{- $code := "" -}}
+{{- if gt (len .) 2 }}{{ $code = index . 2 }}{{ end -}}
+<span class="{{ if and $code (in $visited $code) }}on{{ else }}cell{{ end }}" style="grid-column: {{ add (index . 0) 1 }}; grid-row: {{ add (index . 1) 1 }}"></span>
+{{- end -}}
+</div>

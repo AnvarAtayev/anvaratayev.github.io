@@ -1,0 +1,5 @@
+{{- $src := .Get "src" -}}
+{{- $res := .Page.Resources.GetMatch $src -}}
+<figure class="photo{{ if eq (.Get "wide") "true" }} photo-wide{{ end }}">
+  <img src="{{ with $res }}{{ .RelPermalink }}{{ else }}{{ $src | relURL }}{{ end }}" alt="{{ .Get "alt" }}">
+</figure>
