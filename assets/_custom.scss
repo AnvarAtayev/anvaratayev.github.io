@@ -936,13 +936,26 @@ a.activity-cell {
 }
 
 // Photos page. The faint block world sits in the right-hand panel.
+// Tracks are whole pixels, so every square is the same size. A fractional
+// share of the panel width rounded some squares up and others down.
 .visited-map {
-  display: block;
-  width: 100%;
-  height: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1px);
+  grid-template-rows: repeat(var(--rows), 1px);
+  gap: 1px;
+  width: max-content;
+  margin-inline: auto;
 
-  .cell { fill: #e4ded7; }
-  .on { fill: #a99d91; }
+  span {
+    display: block;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .cell { background: #e4ded7; }
+  .on { background: #a99d91; }
 }
 
 .book-toc-map .book-toc-content {
@@ -954,8 +967,8 @@ a.activity-cell {
 }
 
 :root[data-theme="dark"] .visited-map {
-  .cell { fill: rgba(210, 220, 230, 0.18); }
-  .on { fill: rgba(210, 220, 230, 0.55); }
+  .cell { background: rgba(210, 220, 230, 0.18); }
+  .on { background: rgba(210, 220, 230, 0.55); }
 }
 
 .photo-grid {
@@ -980,13 +993,6 @@ a.activity-cell {
   border-radius: 10px;
 }
 
-.photo-grid figcaption {
-  font-size: .75em;
-  font-style: italic;
-  opacity: .5;
-  margin-top: .35rem;
-}
-
 @media screen and (max-width: $mobile-breakpoint) {
   .visited-map-narrow {
     display: block;
@@ -994,7 +1000,6 @@ a.activity-cell {
   }
 
   .visited-map-narrow .visited-map {
-    width: 16rem;
     max-width: 100%;
   }
 }
