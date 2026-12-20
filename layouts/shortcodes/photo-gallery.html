@@ -1,0 +1,26 @@
+{{- $alts := dict
+  "draft-shore.jpg" "Draft placeholder of an empty shoreline"
+  "draft-window.jpg" "Draft placeholder of a cup on a windowsill"
+  "draft-notebook.jpg" "Draft placeholder of an open notebook and a pencil"
+  "draft-book.jpg" "Draft placeholder of a closed book and a glass of water"
+-}}
+{{- $images := sort (.Page.Resources.ByType "image") "Name" -}}
+<div class="photo-gallery" data-photo-gallery>
+  <div class="photo-grid" data-photo-grid>
+    {{- range $images -}}
+      {{- $base := replaceRE `\.[^.]+$` "" .Name | replaceRE `[-_]+` " " -}}
+      {{- $alt := or (index $alts .Name) $base -}}
+      {{- $full := .Fit "2400x2400" -}}
+      {{- $thumb := .Fit "1200x1200" -}}
+      <a class="photo" href="{{ $full.RelPermalink }}" data-w="{{ .Width }}" data-h="{{ .Height }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" decoding="async">
+      </a>
+    {{- end -}}
+  </div>
+  <dialog class="photo-view" data-photo-view aria-label="Photograph">
+    <button type="button" class="photo-view-close">Close</button>
+    <img alt="">
+  </dialog>
+</div>
+{{- $script := resources.Get "photo-gallery.js" | minify -}}
+<script src="{{ $script.RelPermalink }}" defer></script>
