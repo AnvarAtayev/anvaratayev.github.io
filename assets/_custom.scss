@@ -954,8 +954,9 @@ a.activity-cell {
     min-height: 0;
   }
 
-  .cell { background: #e4ded7; }
-  .on { background: #a99d91; }
+  // A step stronger than the page, still faint. Visited squares stay a clear shade darker.
+  .cell { background: #d6d0c8; }
+  .on { background: #80766c; }
 }
 
 .book-toc-map .book-toc-content {
@@ -967,8 +968,8 @@ a.activity-cell {
 }
 
 :root[data-theme="dark"] .visited-map {
-  .cell { background: rgba(210, 220, 230, 0.18); }
-  .on { background: rgba(210, 220, 230, 0.55); }
+  .cell { background: #3a3e42; }
+  .on { background: #949ca2; }
 }
 
 // Photographs share one folder and are packed into rows by photo-gallery.js.
