@@ -5,8 +5,4 @@ bookToc: false
 bookAside: map
 ---
 
-<div class="visited-map-narrow">
-{{< visited-map >}}
-</div>
-
 {{< photo-gallery >}}

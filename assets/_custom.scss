@@ -960,7 +960,7 @@ a.activity-cell {
 }
 
 .book-toc-map .book-toc-content {
-  padding-top: $padding-16 * 2;
+  padding-top: calc(#{$padding-16} * 2 + 22px);
 }
 
 .visited-map-block {
@@ -974,10 +974,6 @@ a.activity-cell {
   line-height: 1.45;
   text-align: center;
   color: var(--color-visited-link);
-}
-
-.visited-map-narrow {
-  display: none;
 }
 
 :root[data-theme="dark"] .visited-map {
@@ -1083,14 +1079,4 @@ a.activity-cell {
   background: var(--body-background);
 }
 
-@media screen and (max-width: $mobile-breakpoint) {
-  .visited-map-narrow {
-    display: block;
-    margin: 0.2rem 0 1.6rem;
-  }
-
-  .visited-map-narrow .visited-map {
-    max-width: 100%;
-  }
-}
 
