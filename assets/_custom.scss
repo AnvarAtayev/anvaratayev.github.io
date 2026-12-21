@@ -963,6 +963,19 @@ a.activity-cell {
   padding-top: $padding-16 * 2;
 }
 
+.visited-map-block {
+  width: 100%;
+}
+
+.visited-map-caption {
+  margin: 0.7rem auto 0;
+  max-width: 13.5rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--color-visited-link);
+}
+
 .visited-map-narrow {
   display: none;
 }

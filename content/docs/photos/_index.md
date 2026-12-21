@@ -5,10 +5,6 @@ bookToc: false
 bookAside: map
 ---
 
-I like to travel, and to take photographs.
-
-Drafts, for now. These will be photographs.
-
 <div class="visited-map-narrow">
 {{< visited-map >}}
 </div>
