@@ -934,3 +934,149 @@ a.activity-cell {
     bottom: 0.65rem;
   }
 }
+
+// Photos page. The faint block world sits in the right-hand panel.
+// Tracks are whole pixels, so every square is the same size. A fractional
+// share of the panel width rounded some squares up and others down.
+.visited-map {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1px);
+  grid-template-rows: repeat(var(--rows), 1px);
+  gap: 1px;
+  width: max-content;
+  margin-inline: auto;
+
+  span {
+    display: block;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  // A step stronger than the page, still faint. Visited squares stay a clear shade darker.
+  .cell { background: #d6d0c8; }
+  .on { background: #80766c; }
+}
+
+.book-toc-map .book-toc-content {
+  padding-top: calc(#{$padding-16} * 2 + 22px);
+}
+
+.visited-map-block {
+  width: 100%;
+}
+
+.visited-map-caption {
+  margin: 0.7rem auto 0;
+  max-width: 13.5rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--color-visited-link);
+}
+
+:root[data-theme="dark"] .visited-map {
+  .cell { background: #3a3e42; }
+  .on { background: #949ca2; }
+}
+
+// Photographs share one folder and are packed into rows by photo-gallery.js.
+// The seam is the page colour: white in the light theme.
+.photo-gallery {
+  margin-top: 0.6rem;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 4px;
+  background: #fff;
+}
+
+.photo-grid .photo {
+  display: block;
+  flex: 1 1 180px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  color: inherit;
+  text-decoration: none;
+  transform: none;
+}
+
+.photo-grid .photo:hover,
+.photo-grid .photo:focus,
+.photo-grid .photo:hover img,
+.photo-grid .photo:focus img {
+  transform: none;
+  text-decoration: none;
+}
+
+.photo-grid .photo:focus-visible {
+  outline: 2px solid var(--body-font-color);
+  outline-offset: 2px;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  border-radius: 0;
+  transform: none;
+}
+
+.photo-view {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+}
+
+.photo-view::backdrop {
+  background: rgba(20, 20, 20, 0.82);
+}
+
+.photo-view img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 1600px);
+  max-height: calc(100dvh - 4.5rem);
+  object-fit: contain;
+}
+
+.photo-view-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.85rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0.45rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-view-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .photo-grid {
+  background: var(--body-background);
+}
+
+
