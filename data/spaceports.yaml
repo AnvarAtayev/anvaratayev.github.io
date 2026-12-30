@@ -1,0 +1,255 @@
+# Orbital launch sites shown on the spaceports map.
+# status: active = still used, or used recently; earlier = no longer launching to orbit.
+# Edit this file to add, remove, or rename sites. The article map and list both read it.
+- id: cape-canaveral
+  name: Cape Canaveral Space Force Station
+  country: United States
+  region: North America
+  lat: 28.467
+  lng: -80.559
+  status: active
+- id: kennedy
+  name: Kennedy Space Center
+  country: United States
+  region: North America
+  lat: 28.608
+  lng: -80.604
+  status: active
+- id: vandenberg
+  name: Vandenberg Space Force Base
+  country: United States
+  region: North America
+  lat: 34.772
+  lng: -120.601
+  status: active
+- id: wallops
+  name: Wallops Flight Facility
+  country: United States
+  region: North America
+  lat: 37.846
+  lng: -75.479
+  status: active
+- id: kodiak
+  name: Pacific Spaceport Complex – Alaska
+  country: United States
+  region: North America
+  lat: 57.435
+  lng: -152.339
+  status: active
+- id: starbase
+  name: Starbase
+  country: United States
+  region: North America
+  lat: 25.996
+  lng: -97.154
+  status: active
+- id: kourou
+  name: Guiana Space Centre
+  country: French Guiana
+  region: South America
+  lat: 5.169
+  lng: -52.690
+  status: active
+- id: alcantara
+  name: Alcântara Launch Center
+  country: Brazil
+  region: South America
+  lat: -2.316
+  lng: -44.368
+  status: active
+- id: plesetsk
+  name: Plesetsk Cosmodrome
+  country: Russia
+  region: Europe
+  lat: 62.926
+  lng: 40.578
+  status: active
+- id: kapustin-yar
+  name: Kapustin Yar
+  country: Russia
+  region: Europe
+  lat: 48.578
+  lng: 46.254
+  status: earlier
+- id: andoya
+  name: Andøya Spaceport
+  country: Norway
+  region: Europe
+  lat: 69.294
+  lng: 16.021
+  status: active
+- id: hammaguir
+  name: Hammaguir
+  country: Algeria
+  region: Africa
+  lat: 31.100
+  lng: -2.836
+  status: earlier
+- id: san-marco
+  name: Broglio Space Centre
+  country: Kenya
+  region: Africa
+  lat: -2.941
+  lng: 40.213
+  status: earlier
+- id: baikonur
+  name: Baikonur Cosmodrome
+  country: Kazakhstan
+  region: Asia
+  lat: 45.955
+  lng: 63.350
+  status: active
+- id: yasny
+  name: Yasny Cosmodrome
+  country: Russia
+  region: Asia
+  lat: 51.207
+  lng: 59.850
+  status: earlier
+- id: vostochny
+  name: Vostochny Cosmodrome
+  country: Russia
+  region: Asia
+  lat: 51.883
+  lng: 128.333
+  status: active
+- id: svobodny
+  name: Svobodny Cosmodrome
+  country: Russia
+  region: Asia
+  lat: 51.834
+  lng: 128.276
+  status: earlier
+- id: jiuquan
+  name: Jiuquan Satellite Launch Center
+  country: China
+  region: Asia
+  lat: 40.961
+  lng: 100.298
+  status: active
+- id: taiyuan
+  name: Taiyuan Satellite Launch Center
+  country: China
+  region: Asia
+  lat: 38.849
+  lng: 111.608
+  status: active
+- id: xichang
+  name: Xichang Satellite Launch Center
+  country: China
+  region: Asia
+  lat: 28.246
+  lng: 102.028
+  status: active
+- id: wenchang
+  name: Wenchang Space Launch Site
+  country: China
+  region: Asia
+  lat: 19.614
+  lng: 110.951
+  status: active
+- id: haiyang
+  name: Haiyang Oriental Spaceport
+  country: China
+  region: Asia
+  lat: 36.672
+  lng: 121.238
+  status: active
+- id: sriharikota
+  name: Satish Dhawan Space Centre
+  country: India
+  region: Asia
+  lat: 13.737
+  lng: 80.235
+  status: active
+- id: tanegashima
+  name: Tanegashima Space Center
+  country: Japan
+  region: Asia
+  lat: 30.391
+  lng: 130.968
+  status: active
+- id: uchinoura
+  name: Uchinoura Space Center
+  country: Japan
+  region: Asia
+  lat: 31.252
+  lng: 131.079
+  status: active
+- id: kii
+  name: Spaceport Kii
+  country: Japan
+  region: Asia
+  lat: 33.551
+  lng: 135.880
+  status: active
+- id: naro
+  name: Naro Space Center
+  country: South Korea
+  region: Asia
+  lat: 34.426
+  lng: 127.528
+  status: active
+- id: palmachim
+  name: Palmachim Airbase
+  country: Israel
+  region: Asia
+  lat: 31.885
+  lng: 34.680
+  status: active
+- id: semnan
+  name: Semnan Space Center
+  country: Iran
+  region: Asia
+  lat: 35.235
+  lng: 53.921
+  status: active
+- id: shahroud
+  name: Shahroud Space Center
+  country: Iran
+  region: Asia
+  lat: 36.420
+  lng: 55.020
+  status: active
+- id: sohae
+  name: Sohae Satellite Launching Station
+  country: North Korea
+  region: Asia
+  lat: 39.660
+  lng: 124.705
+  status: active
+- id: tonghae
+  name: Tonghae Satellite Launching Ground
+  country: North Korea
+  region: Asia
+  lat: 40.856
+  lng: 129.666
+  status: earlier
+- id: mahia
+  name: Rocket Lab Launch Complex 1
+  country: New Zealand
+  region: Oceania
+  lat: -39.260
+  lng: 177.864
+  status: active
+- id: bowen
+  name: Bowen Orbital Spaceport
+  country: Australia
+  region: Oceania
+  lat: -19.958
+  lng: 148.113
+  status: active
+- id: woomera
+  name: Woomera
+  country: Australia
+  region: Oceania
+  lat: -30.959
+  lng: 136.504
+  status: earlier
+- id: kwajalein
+  name: Omelek Island, Kwajalein
+  country: Marshall Islands
+  region: Oceania
+  lat: 9.048
+  lng: 167.743
+  status: earlier

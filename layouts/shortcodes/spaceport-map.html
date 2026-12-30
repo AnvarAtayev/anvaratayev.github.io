@@ -1,0 +1,308 @@
+{{- $sites := hugo.Data.spaceports | default (slice) -}}
+{{- $mapID := .Get "id" | default "spaceport-map" -}}
+{{- $regions := slice "North America" "South America" "Europe" "Africa" "Asia" "Oceania" -}}
+<figure class="spaceport-map" id="{{ $mapID }}">
+  <div class="spaceport-map-toolbar">
+    <p class="spaceport-map-legend">
+      <span><i class="spaceport-swatch is-active" aria-hidden="true"></i> In use</span>
+      <span><i class="spaceport-swatch is-earlier" aria-hidden="true"></i> Earlier orbital site</span>
+    </p>
+    <div class="spaceport-map-controls">
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" data-zoom="reset">Reset</button>
+    </div>
+  </div>
+  <div class="spaceport-map-canvas" role="img" aria-label="World map of orbital launch sites"></div>
+  <div class="spaceport-map-tooltip" hidden></div>
+  <figcaption>Natural Earth projection. Drag to pan, and scroll or use the buttons to zoom.</figcaption>
+  <div class="spaceport-map-list">
+    {{- range $regions -}}
+      {{- $region := . -}}
+      {{- $group := where $sites "region" $region -}}
+      {{- if $group -}}
+        <section>
+          <p class="spaceport-map-region">{{ $region }}</p>
+          <ul>
+            {{- range $group -}}
+              <li>
+                <button type="button" data-site="{{ .id }}">
+                  <span class="spaceport-swatch {{ if eq .status "earlier" }}is-earlier{{ else }}is-active{{ end }}" aria-hidden="true"></span>
+                  <span>{{ .name }}</span>
+                  <small>{{ .country }}{{ if eq .status "earlier" }} · earlier{{ end }}</small>
+                </button>
+              </li>
+            {{- end -}}
+          </ul>
+        </section>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</figure>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    const root = document.getElementById({{ $mapID | jsonify | safeJS }});
+    if (!root || typeof d3 === "undefined" || typeof topojson === "undefined") return;
+
+    const canvas = root.querySelector(".spaceport-map-canvas");
+    const tooltip = root.querySelector(".spaceport-map-tooltip");
+    const sites = {{ $sites | jsonify | safeJS }}.map(site => ({
+      id: site.id,
+      name: site.name,
+      country: site.country,
+      lat: Number(site.lat),
+      lng: Number(site.lng),
+      status: site.status === "earlier" ? "earlier" : "active"
+    }));
+
+    const themeRoot = document.documentElement;
+    const prefersDark = () => window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const getTheme = () => {
+      const attr = themeRoot.getAttribute("data-theme");
+      return attr === "dark" || attr === "light" ? attr : (prefersDark() ? "dark" : "light");
+    };
+
+    const palette = {
+      light: {
+        ocean: "#d5e4ee",
+        land: "#f7f4ee",
+        border: "#b7b1a8",
+        graticule: "rgba(40, 48, 56, 0.12)",
+        sphere: "#8aa0ae",
+        active: "#d2652a",
+        earlier: "#5d6b78",
+        stroke: "#ffffff",
+        selected: "#1f4e79"
+      },
+      dark: {
+        ocean: "#101820",
+        land: "#2c3846",
+        border: "#6d7c8b",
+        graticule: "rgba(220, 230, 240, 0.12)",
+        sphere: "#8aa0ae",
+        active: "#f0a15a",
+        earlier: "#c5d0da",
+        stroke: "#101820",
+        selected: "#9fd0ff"
+      }
+    };
+
+    let countries = null;
+    let currentTheme = getTheme();
+    let selectedId = null;
+    let width = 0;
+    let height = 0;
+    let svg = null;
+    let mapLayer = null;
+    let markerLayer = null;
+    let projection = null;
+    let zoom = null;
+    let currentTransform = d3.zoomIdentity;
+
+    const size = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(280, Math.floor(rect.width));
+      height = Math.max(220, Math.round(width * 0.52));
+      canvas.style.height = height + "px";
+    };
+
+    const colors = () => palette[currentTheme] || palette.light;
+
+    const showTooltip = (site, event) => {
+      tooltip.hidden = false;
+      tooltip.textContent = site.name + " · " + site.country;
+      const bounds = root.getBoundingClientRect();
+      const x = event.clientX - bounds.left;
+      const y = event.clientY - bounds.top;
+      tooltip.style.left = Math.min(bounds.width - 16, Math.max(16, x)) + "px";
+      tooltip.style.top = Math.max(12, y - 12) + "px";
+    };
+
+    const hideTooltip = () => {
+      tooltip.hidden = true;
+    };
+
+    const setSelected = id => {
+      selectedId = id;
+      root.querySelectorAll("[data-site]").forEach(button => {
+        button.classList.toggle("is-selected", button.getAttribute("data-site") === id);
+      });
+      if (markerLayer) {
+        markerLayer.selectAll(".spaceport-marker")
+          .classed("is-selected", d => d.id === id)
+          .attr("r", d => markerRadius(d));
+      }
+    };
+
+    const markerRadius = d => {
+      const base = d.id === selectedId ? 6.5 : 4.6;
+      return base / currentTransform.k;
+    };
+
+    const drawMarkers = () => {
+      if (!markerLayer || !projection) return;
+      const color = colors();
+      const markers = markerLayer.selectAll(".spaceport-marker").data(sites, d => d.id);
+      markers.exit().remove();
+      const entered = markers.enter()
+        .append("circle")
+        .attr("class", "spaceport-marker")
+        .attr("tabindex", 0)
+        .attr("role", "button");
+      entered.merge(markers)
+        .attr("cx", d => projection([d.lng, d.lat])[0])
+        .attr("cy", d => projection([d.lng, d.lat])[1])
+        .attr("r", d => markerRadius(d))
+        .attr("fill", d => d.status === "earlier" ? "none" : color.active)
+        .attr("stroke", d => d.id === selectedId ? color.selected : (d.status === "earlier" ? color.earlier : color.stroke))
+        .attr("stroke-width", d => (d.id === selectedId ? 2.4 : 1.4) / currentTransform.k)
+        .attr("aria-label", d => d.name + ", " + d.country)
+        .classed("is-earlier", d => d.status === "earlier")
+        .classed("is-selected", d => d.id === selectedId)
+        .on("mouseenter", (event, d) => showTooltip(d, event))
+        .on("mousemove", (event, d) => showTooltip(d, event))
+        .on("mouseleave", hideTooltip)
+        .on("click", (event, d) => {
+          event.stopPropagation();
+          setSelected(d.id);
+          showTooltip(d, event);
+        })
+        .on("keydown", (event, d) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setSelected(d.id);
+          }
+        });
+    };
+
+    const drawMap = (preserveView = false) => {
+      const color = colors();
+      const previousTransform = preserveView ? currentTransform : d3.zoomIdentity;
+      size();
+      canvas.replaceChildren();
+
+      svg = d3.select(canvas).append("svg")
+        .attr("viewBox", "0 0 " + width + " " + height)
+        .attr("width", "100%")
+        .attr("height", height)
+        .attr("aria-hidden", "true");
+
+      projection = d3.geoNaturalEarth1().fitExtent([[10, 10], [width - 10, height - 10]], { type: "Sphere" });
+      const path = d3.geoPath(projection);
+
+      svg.append("rect")
+        .attr("width", width)
+        .attr("height", height)
+        .attr("fill", color.ocean);
+
+      mapLayer = svg.append("g").attr("class", "spaceport-map-layer");
+      mapLayer.append("path")
+        .datum({ type: "Sphere" })
+        .attr("d", path)
+        .attr("fill", color.ocean)
+        .attr("stroke", color.sphere)
+        .attr("stroke-width", 0.8);
+      mapLayer.append("path")
+        .datum(d3.geoGraticule10())
+        .attr("d", path)
+        .attr("fill", "none")
+        .attr("stroke", color.graticule)
+        .attr("stroke-width", 0.6);
+
+      if (countries) {
+        mapLayer.selectAll(".spaceport-land")
+          .data(countries)
+          .enter()
+          .append("path")
+          .attr("class", "spaceport-land")
+          .attr("d", path)
+          .attr("fill", color.land)
+          .attr("stroke", color.border)
+          .attr("stroke-width", 0.5);
+      }
+
+      markerLayer = mapLayer.append("g").attr("class", "spaceport-markers");
+      currentTransform = d3.zoomIdentity;
+      drawMarkers();
+
+      zoom = d3.zoom()
+        .scaleExtent([1, 8])
+        .translateExtent([[0, 0], [width, height]])
+        .on("zoom", event => {
+          currentTransform = event.transform;
+          mapLayer.attr("transform", currentTransform);
+          drawMarkers();
+        });
+      svg.call(zoom);
+      if (preserveView && previousTransform && previousTransform.k !== 1) {
+        svg.call(zoom.transform, previousTransform);
+      }
+      svg.on("click", () => {
+        setSelected(null);
+        hideTooltip();
+      });
+    };
+
+    const zoomBy = factor => {
+      if (!svg || !zoom) return;
+      svg.transition().duration(180).call(zoom.scaleBy, factor);
+    };
+
+    root.querySelector('[data-zoom="in"]').addEventListener("click", () => zoomBy(1.4));
+    root.querySelector('[data-zoom="out"]').addEventListener("click", () => zoomBy(1 / 1.4));
+    root.querySelector('[data-zoom="reset"]').addEventListener("click", () => {
+      if (!svg || !zoom) return;
+      svg.transition().duration(180).call(zoom.transform, d3.zoomIdentity);
+      setSelected(null);
+      hideTooltip();
+    });
+
+    root.querySelectorAll("[data-site]").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.getAttribute("data-site");
+        setSelected(id);
+        const site = sites.find(item => item.id === id);
+        if (!site || !projection || !svg || !zoom) return;
+        const point = projection([site.lng, site.lat]);
+        const scale = Math.max(currentTransform.k, 2.4);
+        const transform = d3.zoomIdentity
+          .translate(width / 2, height / 2)
+          .scale(scale)
+          .translate(-point[0], -point[1]);
+        svg.transition().duration(220).call(zoom.transform, transform);
+      });
+    });
+
+    const countriesUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json";
+    fetch(countriesUrl)
+      .then(res => res.json())
+      .then(world => {
+        countries = topojson.feature(world, world.objects.countries).features;
+        drawMap(true);
+      })
+      .catch(() => {
+        canvas.textContent = "The map could not be loaded. The list below still names each site.";
+      });
+
+    drawMap();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => drawMap(true), 120);
+    });
+
+    if (window.MutationObserver) {
+      const observer = new MutationObserver(() => {
+        const nextTheme = getTheme();
+        if (nextTheme !== currentTheme) {
+          currentTheme = nextTheme;
+          drawMap(true);
+        }
+      });
+      observer.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+  })();
+</script>

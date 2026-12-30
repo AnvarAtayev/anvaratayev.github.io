@@ -28,4 +28,189 @@
     width: 100% !important;
     height: 100% !important;
   }
+
+  // {{< spaceport-map >}}
+  .spaceport-map {
+    position: relative;
+    margin: $padding-16 0 1.5rem;
+  }
+
+  .spaceport-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .spaceport-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .spaceport-map-legend span,
+  .spaceport-map-list button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .spaceport-swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+  }
+
+  .spaceport-swatch.is-active {
+    background: #d2652a;
+    border: 1.5px solid #d2652a;
+  }
+
+  .spaceport-swatch.is-earlier {
+    background: transparent;
+    border: 1.5px solid #5d6b78;
+  }
+
+  .spaceport-map-controls {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .spaceport-map-controls button,
+  .spaceport-map-list button {
+    font: inherit;
+    color: inherit;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .spaceport-map-controls button {
+    min-width: 2rem;
+    padding: 0.15rem 0.5rem;
+    line-height: 1.3;
+  }
+
+  .spaceport-map-canvas {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    background: var(--gray-100);
+  }
+
+  .spaceport-map-canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .spaceport-marker {
+    cursor: pointer;
+  }
+
+  .spaceport-map-tooltip {
+    position: absolute;
+    z-index: 2;
+    transform: translate(-50%, -120%);
+    max-width: min(18rem, 80%);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-color);
+    font-size: 0.8rem;
+    line-height: 1.3;
+    pointer-events: none;
+    box-shadow: var(--tooltip-shadow);
+  }
+
+  .spaceport-map figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+  }
+
+  .spaceport-map-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.8rem 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .spaceport-map-region {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      .spaceport-swatch.is-active {
+        background: #f0a15a;
+        border-color: #f0a15a;
+      }
+
+      .spaceport-swatch.is-earlier {
+        border-color: #c5d0da;
+      }
+    }
+  }
+
+  :root[data-theme="dark"] & {
+    .spaceport-swatch.is-active {
+      background: #f0a15a;
+      border-color: #f0a15a;
+    }
+
+    .spaceport-swatch.is-earlier {
+      border-color: #c5d0da;
+    }
+  }
+
+  .spaceport-map-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spaceport-map-list li + li {
+    margin-top: 0.3rem;
+  }
+
+  .spaceport-map-list button {
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0.28rem 0.45rem;
+    text-align: left;
+    background: transparent;
+  }
+
+  .spaceport-map-list button span:not(.spaceport-swatch) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .spaceport-map-list button small {
+    margin-left: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: var(--gray-500);
+    font-size: 0.78rem;
+  }
+
+  .spaceport-map-list button.is-selected,
+  .spaceport-map-list button:hover,
+  .spaceport-map-controls button:hover {
+    border-color: var(--color-link);
+  }
 }
