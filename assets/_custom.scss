@@ -4,6 +4,12 @@
   border-block-start: 1px solid var(--gray-300);
 }
 
+// KaTeX sets math to 1.21em, which draws larger than the Crimson Pro body text.
+// The stylesheet is injected after the theme CSS, so the override needs !important.
+.katex {
+  font-size: 1em !important;
+}
+
 // Custom styles for citations
 // Citation styles for inline numeric references
 .citation {

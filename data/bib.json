@@ -1285,5 +1285,40 @@
     "title": "Geostationary transfer orbit",
     "type": "webpage",
     "URL": "https://en.wikipedia.org/wiki/Geostationary_transfer_orbit"
+  },
+  {
+    "id": "NASARangeSafety",
+    "author": [
+      {
+        "family": "NASA"
+      }
+    ],
+    "citation-key": "NASARangeSafety",
+    "container-title": "Kennedy Space Center Safety and Mission Assurance",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "NASA",
+    "title": "NASA Range Safety Operations",
+    "type": "webpage",
+    "URL": "https://public.ksc.nasa.gov/kscsma/nasa-range-safety-operations/"
+  },
+  {
+    "id": "FAALaunchSite",
+    "author": [
+      {
+        "family": "Federal Aviation Administration"
+      }
+    ],
+    "citation-key": "FAALaunchSite",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Electronic Code of Federal Regulations",
+    "title": "14 CFR Part 420: License to Operate a Launch Site",
+    "type": "webpage",
+    "URL": "https://www.ecfr.gov/current/title-14/chapter-III/subchapter-C/part-420"
   }
 ]

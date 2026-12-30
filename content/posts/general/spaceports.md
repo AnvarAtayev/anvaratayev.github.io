@@ -4,13 +4,21 @@ date: 2026-12-30
 math: true
 tags: 'general'
 draft: true
-summary: "A world map of orbital launch sites, and a short note on why latitude matters."
+summary: "A world map of orbital launch sites, and short notes on why they sit near water and why latitude matters."
 ---
 Spaceports are the places rockets leave Earth from {{< cite "WikiSpaceport" >}}. Most orbital sites sit on a coast, so spent stages fall into the sea, and several of the busiest ones lie close enough to the equator to pick up a little extra speed from the Earth's rotation {{< cite "NASALaunchSites" >}}.
 
 The map below shows orbital launch sites around the world on a Natural Earth projection, so every site is visible at once {{< cite "WikiLaunchSites" >}}. Filled markers are sites still in use. Open markers are earlier orbital sites. Hover or tap a marker for the name, and drag or scroll to zoom in on a cluster.
 
 {{< spaceport-map id="spaceport-map" >}}
+
+## Near the water
+
+A launch does not end at the pad. Spent stages fall along the flight path, and a failed vehicle can break up over the same corridor. The launch site therefore needs a clear path downrange, so the rocket does not fly over towns {{< cite "NASALaunchSites" >}}. A coast puts that path over the sea. Ships and aircraft in the hazard area are cleared before liftoff {{< cite "NASARangeSafety" >}}.
+
+For a site licensed in the United States, the flight corridor is reviewed for public risk, including an overflight exclusion zone where that risk would be too high if people were present {{< cite "FAALaunchSite" >}}. Open water keeps most of the corridor empty. An east coast suits the usual eastward launch, which also picks up the Earth's rotation. A polar launch heads north or south, so Vandenberg flies out over the Pacific.
+
+Some sites on the map are inland, including Baikonur and Jiuquan. They use sparsely populated land downrange for the same reason.
 
 ## Latitude and launch
 
