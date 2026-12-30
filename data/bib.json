@@ -1085,5 +1085,205 @@
     "title": "astro: A Typst Package for Astronomical Diagrams",
     "type": "webpage",
     "URL": "https://astro.anvaratayev.com"
+  },
+  {
+    "id": "WikiSpaceport",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiSpaceport",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Spaceport",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Spaceport"
+  },
+  {
+    "id": "WikiLaunchSites",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiLaunchSites",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "List of rocket launch sites",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/List_of_rocket_launch_sites"
+  },
+  {
+    "id": "WikiLatitude",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiLatitude",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Latitude",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Latitude"
+  },
+  {
+    "id": "WikiEarthRotation",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiEarthRotation",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Earth's rotation",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+  },
+  {
+    "id": "NASAEarthFactSheet",
+    "author": [
+      {
+        "family": "Williams",
+        "given": "David R."
+      }
+    ],
+    "citation-key": "NASAEarthFactSheet",
+    "container-title": "NASA Space Science Data Coordinated Archive",
+    "issued": {
+      "date-parts": [["2024", 11, 15]]
+    },
+    "language": "en",
+    "source": "NASA",
+    "title": "Earth Fact Sheet",
+    "type": "webpage",
+    "URL": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+  },
+  {
+    "id": "NASALaunchSites",
+    "author": [
+      {
+        "family": "NASA"
+      }
+    ],
+    "citation-key": "NASALaunchSites",
+    "container-title": "Basics of Space Flight",
+    "issued": {
+      "date-parts": [["2023"]]
+    },
+    "language": "en",
+    "source": "NASA",
+    "title": "Chapter 14: Launch",
+    "type": "webpage",
+    "URL": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+    "id": "WikiOrbitalInclination",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiOrbitalInclination",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Orbital inclination",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Orbital_inclination"
+  },
+  {
+    "id": "Robertson1968",
+    "author": [
+      {
+        "family": "Robertson",
+        "given": "R. L."
+      }
+    ],
+    "citation-key": "Robertson1968",
+    "issued": {
+      "date-parts": [["1968", 4, 1]]
+    },
+    "language": "en",
+    "publisher": "NASA",
+    "title": "Guidance, flight mechanics and trajectory optimization. Volume 16: Mission constraints and trajectory interfaces",
+    "type": "report",
+    "number": "NASA-CR-1015",
+    "URL": "https://ntrs.nasa.gov/citations/19680010999"
+  },
+  {
+    "id": "WikiGeostationaryOrbit",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiGeostationaryOrbit",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Geostationary orbit",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Geostationary_orbit"
+  },
+  {
+    "id": "WikiInclinationChange",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiInclinationChange",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2025"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Orbital inclination change",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Orbital_inclination_change"
+  },
+  {
+    "id": "WikiGTO",
+    "author": [
+      {
+        "family": "Wikipedia contributors"
+      }
+    ],
+    "citation-key": "WikiGTO",
+    "container-title": "Wikipedia",
+    "issued": {
+      "date-parts": [["2026"]]
+    },
+    "language": "en",
+    "source": "Wikipedia",
+    "title": "Geostationary transfer orbit",
+    "type": "webpage",
+    "URL": "https://en.wikipedia.org/wiki/Geostationary_transfer_orbit"
   }
 ]
