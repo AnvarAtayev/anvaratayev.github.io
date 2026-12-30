@@ -32,7 +32,7 @@ At latitude $\varphi$ that speed is
 
 \\[ v(\varphi) = v_{\mathrm{eq}}\cos\varphi. \\]
 
-{{< tmfigure src="/images/posts/general/spaceports/latitude.svg" width="100%" style="max-width: 26rem;" alt="Earth with the rotation axis, the equator, and the parallel at latitude phi. A site on that parallel moves east at speed v of phi, and the parallel has radius R cosine phi." >}}The orange circle is the parallel at latitude $\varphi$. A site on it moves east at speed $v(\varphi)$, on a circle of radius $R\cos\varphi$.{{< /tmfigure >}}
+{{< tmfigure src="/images/posts/general/spaceports/latitude.svg" width="100%" style="max-width: 26rem;" dark-invert="true" alt="Earth with the rotation axis, the equator, and the parallel at latitude phi. A site on that parallel moves east at speed v of phi, and the parallel has radius R cosine phi." >}}The orange circle is the parallel at latitude $\varphi$. A site on it moves east at speed $v(\varphi)$, on a circle of radius $R\cos\varphi$.{{< /tmfigure >}}
 
 A few sites from the map give the scale of the effect:
 
@@ -51,7 +51,7 @@ Latitude also limits the orbit itself. Orbital inclination $i$ is the angle betw
 
 Since $\sin A \le 1$, this gives $i \ge \lvert\varphi\rvert$. A launch due east, $A = 90^\circ$, reaches the smallest possible inclination, $i = \lvert\varphi\rvert$.
 
-{{< tmfigure src="/images/posts/general/spaceports/launch-profiles.svg" width="100%" style="max-width: 28rem;" alt="Three launches from 28.5 degrees north. Due east gives inclination 28.5 degrees, a northeast launch gives about 51.6 degrees, and a southward launch gives a polar orbit of inclination 90 degrees." >}}Launches from $28.5^\circ$ north. Due east gives the lowest inclination this latitude can reach. A northeast launch raises the inclination. A southward launch enters a polar orbit.{{< /tmfigure >}}
+{{< tmfigure src="/images/posts/general/spaceports/launch-profiles.svg" width="100%" style="max-width: 28rem;" dark-invert="true" alt="Three launches from 28.5 degrees north. Due east gives inclination 28.5 degrees, a northeast launch gives about 51.6 degrees, and a southward launch gives a polar orbit of inclination 90 degrees." >}}Launches from $28.5^\circ$ north. Due east gives the lowest inclination this latitude can reach. A northeast launch raises the inclination. A southward launch enters a polar orbit.{{< /tmfigure >}}
 
 That constraint matters most for geostationary orbit: a circular equatorial orbit whose period is one sidereal day, so the satellite stays above one point on the equator {{< cite "WikiGeostationaryOrbit" >}}. From a site away from the equator, the rocket first enters an inclined transfer orbit and must then turn the plane by about $\varphi$. For a pure plane change through an angle $\Delta i$ at speed $v$, the required change in velocity is {{< cite "WikiInclinationChange" >}}
 

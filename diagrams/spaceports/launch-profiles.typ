@@ -3,12 +3,12 @@
 #import cetz.draw: *
 #import "sphere.typ": *
 
-#set page(width: auto, height: auto, margin: 10pt, fill: white)
-#set text(font: "Libertinus Serif", fill: rgb("#1e293b"))
+#set page(width: auto, height: auto, margin: 10pt, fill: none)
+#set text(font: "Libertinus Serif", fill: black)
 
-#let ink = rgb("#1e293b")
+#let ink = black
 #let equator-color = rgb("#1d4e89")
-#let site-color = rgb("#b45309")
+#let site-color = rgb("#f97316")
 #let orbit-color = rgb("#0f766e")
 
 #let profile(title, azimuth, inclination-label, origin, view-offset: 0deg) = {
@@ -72,7 +72,7 @@
       calc.cos(site-lat) * calc.sin(site-lon),
       calc.sin(site-lat),
     )
-    let v = launch-direction(site-lat, site-lon, azimuth)
+    let v = surface-direction(site-lat, site-lon, azimuth)
     let tip = sphere-xyz(
       calc.cos(22deg) * r.at(0) + calc.sin(22deg) * v.at(0),
       calc.cos(22deg) * r.at(1) + calc.sin(22deg) * v.at(1),
@@ -87,7 +87,7 @@
       stroke: orbit-color + 1.15pt,
       mark: (end: ">", fill: orbit-color, scale: 0.55),
     )
-    circle((site.at(0), site.at(1)), radius: 0.075, fill: site-color, stroke: white + 0.6pt)
+    circle((site.at(0), site.at(1)), radius: 0.075, fill: site-color, stroke: none)
 
     content((R + 0.55, 0.28), text(size: 11pt, fill: ink, weight: "bold")[#title], anchor: "west")
     content((R + 0.55, -0.28), text(size: 10pt, fill: ink)[#inclination-label], anchor: "west")
